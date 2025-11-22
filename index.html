@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central de Denúncias</title>
+
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="styles/main.css" rel="stylesheet">
+</head>
+<body>
+
+  
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="mainNavbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <i class="fas fa-city fa-lg"></i>
+        <span class="fw-bold">Central de Denúncias</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse" aria-controls="navCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navCollapse">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link active" href="#" data-tab="home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-tab="suporte">Suporte</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-tab="denuncias">Minhas Denúncias</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-tab="showcase">Showcase</a>
+          </li>
+
+          
+          <li class="nav-item d-flex align-items-center ms-3">
+            <button class="btn btn-sm btn-light" id="btnThemeToggle" type="button" aria-label="Alternar tema">
+              <i id="iconTheme" class="fas fa-moon"></i>
+            </button>
+          </li>
+
+          
+          <li class="nav-item" id="navLogin">
+            <a class="btn btn-light ms-2" href="login.html">
+              <i class="fas fa-sign-in-alt me-1"></i>Login
+            </a>
+          </li>
+
+         
+          <li class="nav-item dropdown d-none" id="navUser">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fas fa-user-circle me-1"></i><span id="userName">Usuário</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+              <li><button class="dropdown-item text-danger" id="btnLogout">Sair</button></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+
+   
+    <div id="alertContainer"></div>
+
+    
+    <div id="tabHome" class="tab-content-section">
+    <div class="row justify-content-center">
+
+      
+      <div class="col-lg-6 col-12 mb-4">
+        <div class="card shadow-sm">
+          <div class="card-header text-white bg-primary">
+            <h5 class="mb-0"><i class="fas fa-bullhorn me-2"></i>Nova Denúncia</h5>
+          </div>
+          <div class="card-body">
+            <form id="formDenuncia" enctype="multipart/form-data" novalidate>
+
+              <div class="mb-3">
+                <label for="titulo" class="form-label">Título <span class="text-danger">*</span></label>
+                <input type="text" id="titulo" name="titulo" class="form-control" required minlength="3" placeholder="Ex: Buraco na Rua X">
+                <div class="invalid-feedback">Título obrigatório (mínimo 3 caracteres).</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="descricao" class="form-label">Descrição <span class="text-danger">*</span> <small class="text-muted">(mínimo 10 caracteres)</small></label>
+                <textarea id="descricao" name="descricao" class="form-control" rows="3" required minlength="10" placeholder="Descreva o problema com detalhes..."></textarea>
+                <div class="invalid-feedback" id="descricaoFeedback">Descrição obrigatória (mínimo 10 caracteres).</div>
+                <small class="text-muted" id="descricaoCounter">0/10 caracteres</small>
+              </div>
+
+              <div class="row g-2">
+                <div class="col-md-6 mb-3">
+                  <label for="categoria" class="form-label">Categoria <span class="text-danger">*</span></label>
+                  <select id="categoria" name="categoria" class="form-select" required>
+                    <option value="">Selecione...</option>
+                    <option value="iluminacao">Iluminação</option>
+                    <option value="calcada">Calçada</option>
+                    <option value="limpeza">Limpeza</option>
+                    <option value="pavimentacao">Pavimentação</option>
+                    <option value="sinalizacao">Sinalização</option>
+                    <option value="transito">Trânsito</option>
+                    <option value="outros">Outros</option>
+                  </select>
+                  <div class="invalid-feedback">Selecione uma categoria.</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label for="localizacao" class="form-label">Localização <span class="text-danger">*</span></label>
+                  <input type="text" id="localizacao" name="localizacao" class="form-control" required placeholder="Ex: Av. Brasil, 123">
+                  <div class="invalid-feedback">Localização é obrigatória.</div>
+                </div>
+              </div>
+
+              <div class="row g-2">
+                <div class="col-md-6 mb-3">
+                  <label for="telefoneContato" class="form-label">Telefone de contato</label>
+                  <input type="tel" id="telefoneContato" name="telefoneContato" class="form-control" placeholder="(00) 00000-0000">
+                  <div class="invalid-feedback">Telefone inválido.</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label for="cidadao" class="form-label">Nome do cidadão <span class="text-danger">*</span></label>
+                  <input type="text" id="cidadao" name="cidadao" class="form-control" required placeholder="Seu nome completo">
+                  <div class="invalid-feedback">Nome é obrigatório.</div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="usuarioEmail" class="form-label">E-mail <span class="text-danger">*</span></label>
+                <input type="email" id="usuarioEmail" name="usuarioEmail" class="form-control" required placeholder="seu@email.com">
+                <div class="invalid-feedback">Informe um e-mail válido.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="imagem" class="form-label">Imagem (opcional)</label>
+                <input class="form-control" type="file" id="imagem" name="imagem" accept="image/jpeg,image/png,image/jpg,image/gif,image/webp">
+                <div class="form-text">Tipos permitidos: jpeg, jpg, png, gif, webp — máximo 5MB.</div>
+                <div id="imagePreview"></div>
+              </div>
+
+              <div class="d-grid d-md-flex justify-content-md-end gap-2">
+                <button type="reset" class="btn btn-secondary">Limpar</button>
+                <button type="submit" class="btn btn-primary" id="btnSubmit">Enviar Denúncia</button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    
+    <div id="tabDenuncias" class="tab-content-section d-none">
+      <div class="row">
+      <div class="col-12 mb-4">
+        <div class="card shadow-sm">
+          <div class="card-header text-white bg-secondary">
+            <h5 class="mb-0"><i class="fas fa-list me-2"></i>Minhas Denúncias</h5>
+          </div>
+          <div class="card-body">
+
+            <div id="loadingSpinner" class="text-center py-5 d-none">
+              <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Carregando...</span></div>
+              <p class="mt-2 text-muted">Carregando denúncias...</p>
+            </div>
+
+            
+            <div id="listaDenuncias">
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+   
+    <div id="tabShowcase" class="tab-content-section d-none">
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header bg-success text-white d-flex align-items-center gap-2">
+            <i class="fas fa-trophy"></i>
+            <h5 class="mb-0">Problemas Resolvidos</h5>
+          </div>
+          <div class="card-body">
+            
+           
+            <div class="row g-2 mb-3">
+              <div class="col-sm-6">
+                <label for="showcaseFilterCategoria" class="form-label small">Categoria</label>
+                <select id="showcaseFilterCategoria" class="form-select">
+                  <option value="">Todas</option>
+                  <option value="iluminacao">Iluminação</option>
+                  <option value="calcada">Calçada</option>
+                  <option value="limpeza">Limpeza</option>
+                  <option value="pavimentacao">Pavimentação</option>
+                  <option value="sinalizacao">Sinalização</option>
+                  <option value="transito">Trânsito</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+
+              <div class="col-sm-6">
+                <label for="showcaseFilterStatus" class="form-label small">Status</label>
+                <select id="showcaseFilterStatus" class="form-select">
+                  <option value="">Todos</option>
+                  <option value="resolvido" selected>Resolvido</option>
+                  <option value="em_analise">Em Análise</option>
+                  <option value="aberto">Aberto</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="showcaseList" class="row g-3">
+
+              
+              <div class="col-md-6">
+                <div class="card">
+                  <img src="http://localhost:3000/uploads/exemplo-resolvido.jpg" class="card-img-top" alt="resolvido">
+                  <div class="card-body">
+                      <h6 class="card-title mb-1">Lixo removido na praça</h6>
+                    <p class="small text-muted mb-1"><i class="fas fa-map-marker-alt me-1"></i>Praça Central</p>
+                    <span class="badge bg-success"><i class="fas fa-check-circle me-1"></i>Resolvido</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    
+    <div id="tabSuporte" class="tab-content-section d-none">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card shadow-sm">
+            <div class="card-header text-white bg-primary">
+              <h5 class="mb-0"><i class="fas fa-headset me-2"></i>Suporte e Contato</h5>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <h6 class="text-primary"><i class="fas fa-phone me-2"></i>Telefone</h6>
+                  <p class="mb-0">4002-8922</p>
+                  <p class="text-muted small">Horário de atendimento: Seg-Sex 8h-18h</p>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <h6 class="text-primary"><i class="fas fa-envelope me-2"></i>E-mail</h6>
+                  <p class="mb-0">suporte@centraldenuncias.com.br</p>
+                  <p class="text-muted small">Resposta em até 24h úteis</p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <h6 class="text-primary"><i class="fas fa-map-marker-alt me-2"></i>Endereço</h6>
+                  <p class="mb-0">Av. Sr. dos Passos, 980 - Centro</p>
+                  <p class="text-muted small">CEP: 40301-110 - Feira de Santana/BA</p>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <h6 class="text-primary"><i class="fas fa-clock me-2"></i>Horário de Funcionamento</h6>
+                  <p class="mb-0">Segunda a Sexta: 8h às 18h</p>
+                  <p class="text-muted small">Sábados, Domingos e Feriados: Fechado</p>
+                </div>
+              </div>
+              <hr>
+              <div class="alert alert-primary mb-0">
+                <h6 class="alert-heading"><i class="fas fa-info-circle me-2"></i>Dúvidas Frequentes</h6>
+                <p class="mb-2"><strong>Como acompanhar minha denúncia?</strong><br>
+                Acesse "Minhas Denúncias" após fazer login para ver o status.</p>
+                <p class="mb-2"><strong>Quanto tempo leva para resolver?</strong><br>
+                O prazo varia de acordo com a categoria e complexidade do problema.</p>
+                <p class="mb-0"><strong>Posso fazer denúncia anônima?</strong><br>
+                Não, é necessário fazer login para registrar uma denúncia.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  
+  <div class="modal fade" id="modalEdit" tabindex="-1" aria-labelledby="modalEditLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalEditLabel"><i class="fas fa-edit me-2"></i>Editar Denúncia</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <form id="formEdit">
+            <input type="hidden" id="editId">
+
+            <div class="mb-3">
+              <label for="editTitulo" class="form-label">Título</label>
+              <input type="text" id="editTitulo" class="form-control">
+            </div>
+
+            <div class="mb-3">
+              <label for="editDescricao" class="form-label">Descrição</label>
+              <textarea id="editDescricao" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label for="editStatus" class="form-label">Status</label>
+              <select id="editStatus" class="form-select">
+                <option value="aberto">Aberto</option>
+                <option value="em_analise">Em Análise</option>
+                <option value="resolvido">Resolvido</option>
+              </select>
+            </div>
+
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-primary" id="btnSaveEdit">Salvar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalConfirmDelete" tabindex="-1" aria-labelledby="modalConfirmDeleteLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title" id="modalConfirmDeleteLabel">
+            <i class="fas fa-exclamation-triangle me-2"></i>Confirmar Exclusão
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0">Tem certeza que deseja excluir esta denúncia?</p>
+          <p class="text-muted small mt-2">Esta ação não pode ser desfeita.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="btnConfirmDelete">
+            <i class="fas fa-trash me-1"></i>Sim, Excluir
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalConfirmDelete" tabindex="-1" aria-labelledby="modalConfirmDeleteLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title" id="modalConfirmDeleteLabel">
+            <i class="fas fa-exclamation-triangle me-2"></i>Confirmar Exclusão
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0">Tem certeza que deseja excluir esta denúncia?</p>
+          <p class="text-muted small mt-2">Esta ação não pode ser desfeita.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="btnConfirmDelete">
+            <i class="fas fa-trash me-1"></i>Sim, Excluir
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <footer class="bg-dark text-white text-center py-4 mt-5">
+    <div class="container">
+      <p class="mb-0"><i class="fas fa-city me-2"></i>Central de Denúncias © 2025</p>
+      <p class="mb-0"> Todos os direitos reservados |
+      Desenvolvido por Alef Santos, Edvaldo Junior, Ronald Jesus </p> 
+    </div>
+  </footer>
+
+ 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/denuncias.js"></script>
+  <script src="js/showcase.js"></script>
+  <script src="js/app.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const descricaoField = document.getElementById('descricao');
+      const descricaoCounter = document.getElementById('descricaoCounter');
+      const descricaoFeedback = document.getElementById('descricaoFeedback');
+      
+      if (descricaoField && descricaoCounter) {
+        descricaoField.addEventListener('input', function() {
+          const length = this.value.length;
+          const minLength = 10;
+          
+          descricaoCounter.textContent = `${length}/${minLength} caracteres`;
+          
+          if (length > 0 && length < minLength) {
+            const faltam = minLength - length;
+            descricaoCounter.classList.remove('text-muted');
+            descricaoCounter.classList.add('text-danger');
+            descricaoFeedback.textContent = `Faltam ${faltam} caractere${faltam > 1 ? 's' : ''} para atingir o mínimo de 10.`;
+          } else if (length >= minLength) {
+            descricaoCounter.classList.remove('text-danger');
+            descricaoCounter.classList.add('text-success');
+          } else {
+            descricaoCounter.classList.remove('text-danger', 'text-success');
+            descricaoCounter.classList.add('text-muted');
+          }
+        });
+      }
+
+      const tabLinks = document.querySelectorAll('[data-tab]');
+      const tabSections = document.querySelectorAll('.tab-content-section');
+      
+      tabLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetTab = this.getAttribute('data-tab');
+          
+         
+          tabLinks.forEach(l => l.classList.remove('active'));
+          
+          
+          this.classList.add('active');
+          
+        
+          tabSections.forEach(section => {
+            section.classList.add('d-none');
+          });
+          
+          
+          const targetSection = document.getElementById('tab' + targetTab.charAt(0).toUpperCase() + targetTab.slice(1));
+          if (targetSection) {
+            targetSection.classList.remove('d-none');
+          }
+         
+          if (targetTab === 'denuncias') {
+            listarDenuncias();
+          } else if (targetTab === 'showcase') {
+            carregarResolvidos();
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
